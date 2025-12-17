@@ -1,0 +1,25 @@
+name: cicd pipeline
+on: push
+
+jobs:
+    pytest:
+        runs-on: ubuntu-latest
+
+        steps:
+
+            - name: checkout files
+              uses: actions/checkout@v4
+
+            - name: setup python
+              uses: actions/setup-python@v4
+              with:
+                python-version: 3.19
+
+            - name: install req
+              run: |
+                pip install --upgrade pip
+                pip install -r requriments.txt
+
+            - name: run pytest
+              run: pytest test_add.py
+                
